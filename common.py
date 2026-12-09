@@ -114,6 +114,23 @@ def send_private(uid, text, markup=None):
         return False
 
 
+# ---------- Картинки сцен ----------
+# Картинки лежат в папке images: night.jpg, morning_kill.jpg, morning_safe.jpg,
+# day.jpg, win_town.jpg, win_mafia.jpg. Чтобы заменить картинку — положите
+# свой файл с тем же именем. Нет файла — бот просто отправит текст.
+
+IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
+
+
+def send_scene(scene, text, markup=None):
+    """Отправить в группу картинку сцены с подписью (или просто текст, если картинки нет)."""
+    path = os.path.join(IMAGES_DIR, scene + ".jpg")
+    if os.path.exists(path):
+        with open(path, "rb") as photo:
+            return bot.send_photo(game["chat_id"], photo, caption=text, reply_markup=markup)
+    return bot.send_message(game["chat_id"], text, reply_markup=markup)
+
+
 def players_keyboard(action, exclude=None):
     """Кнопки со всеми живыми игроками. Нажатие присылает строку вида 'kill:12345'."""
     markup = types.InlineKeyboardMarkup()

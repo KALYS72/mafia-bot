@@ -4,7 +4,7 @@ night.py — ночь.
 Каждая роль, у которой в roles.py есть night_action, получает в личку кнопки с игроками.
 Когда ВСЕ такие игроки нажали кнопку — наступает утро.
 """
-from common import bot, game, alive_players, name, role, team, send_private, players_keyboard, parse_button
+from common import bot, game, alive_players, name, role, team, send_private, send_scene, players_keyboard, parse_button
 from roles import ROLES
 import day  # пишем "import day", а НЕ "from day import ..."
 import win
@@ -28,7 +28,7 @@ def start_night():
     game["phase"] = "night"
     game["round"] += 1
     game["night"] = {"kill": None, "heal": None, "acted": []}
-    bot.send_message(game["chat_id"], f"🌙 Ночь {game['round']}. Город засыпает...")
+    send_scene("night", f"🌙 Ночь {game['round']}. Город засыпает...")
 
     # Каждому, кто ходит ночью, — кнопки в личку
     for uid in night_actors():
@@ -82,9 +82,9 @@ def finish_night():
 
     if kill is not None and kill != heal:
         game["players"][kill]["alive"] = False
-        bot.send_message(game["chat_id"], f"☀️ Утро. Этой ночью убит(а) {name(kill)} 💀")
+        send_scene("morning_kill", f"☀️ Утро. Этой ночью убит(а) {name(kill)} 💀")
     else:
-        bot.send_message(game["chat_id"], "☀️ Утро. Этой ночью никто не погиб!")
+        send_scene("morning_safe", "☀️ Утро. Этой ночью никто не погиб!")
 
     if win.check_and_finish():
         return

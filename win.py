@@ -5,7 +5,7 @@ win.py — проверка победы.
 Мафия побеждает, когда её столько же или больше, чем всех остальных.
 Команда роли ("mafia" или "town") задаётся в roles.py.
 """
-from common import bot, game, alive_players, name, team, role_name, reset_game
+from common import game, alive_players, name, team, role_name, reset_game, send_scene
 
 
 def get_winner():
@@ -33,6 +33,7 @@ def check_and_finish():
         mark = "" if p["alive"] else " 💀"
         lines.append(f"{name(uid)} — {role_name(p['role'])}{mark}")
 
-    bot.send_message(game["chat_id"], title + "\n\nРоли:\n" + "\n".join(lines) + "\n\nЕщё раз: /newgame")
+    scene = "win_town" if winner == "town" else "win_mafia"
+    send_scene(scene, title + "\n\nРоли:\n" + "\n".join(lines) + "\n\nЕщё раз: /newgame")
     reset_game()
     return True

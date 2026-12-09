@@ -6,7 +6,7 @@ day.py — день.
 Когда проголосовали все — у кого больше голосов, тот выбывает.
 Ничья — никто не выбывает.
 """
-from common import bot, game, alive_players, name, role, role_name, players_keyboard, parse_button
+from common import bot, game, alive_players, name, role, role_name, send_scene, players_keyboard, parse_button
 import night  # пишем "import night", а НЕ "from night import ..."
 import win
 
@@ -16,10 +16,10 @@ def start_day():
     game["votes"] = {}
 
     alive_list = "\n".join("• " + name(uid) for uid in alive_players())
-    msg = bot.send_message(
-        game["chat_id"],
+    msg = send_scene(
+        "day",
         f"🗣 Обсуждайте, кто мафия!\nЖивые:\n{alive_list}\n\nГолосуйте, кого выгнать:",
-        reply_markup=players_keyboard("vote"),
+        players_keyboard("vote"),
     )
     game["vote_msg_id"] = msg.message_id
 

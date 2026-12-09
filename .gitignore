@@ -1,0 +1,17 @@
+# Секреты — НЕ загружать на GitHub
+.env
+
+# Мусор Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Одноразовый скрипт загрузки
+publish_to_github.bat
